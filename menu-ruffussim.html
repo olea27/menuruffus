@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rufu'ss - Menú Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --accent: #6366f1;
+            --secondary: #8b5cf6;
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text-light: #e5e5e5;
+            --text-muted: #a0a0a0;
+            --border: #2a2a2a;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --category-sandwich: #ff6b6b;
+            --category-burger: #ffa500;
+            --category-toasted: #4ecdc4;
+            --category-plate: #95e1d3;
+            --category-sides: #f38181;
+            --category-pizza: #aa96da;
+        }
+
+        body.light-mode {
+            --primary: #ffffff;
+            --bg-dark: #f5f5f5;
+            --bg-card: #ffffff;
+            --text-light: #1a1a1a;
+            --text-muted: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.08;
+            background: 
+                radial-gradient(circle at 20% 30%, var(--accent) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, var(--secondary) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 20px) scale(1.1); }
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+            color: white;
+            padding: 2rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            border-bottom: 2px solid var(--border);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            animation: slideDown 0.8s ease-out;
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.3s both;
+            color: var(--accent);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.9; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .category {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px var(--shadow), 0 1px 3px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out both;
+        }
+
+        .category:nth-child(1) { animation-delay: 0.1s; }
+        .category:nth-child(2) { animation-delay: 0.2s; }
+        .category:nth-child(3) { animation-delay: 0.3s; }
+        .category:nth-child(4) { animation-delay: 0.4s; }
+        .category:nth-child(5) { animation-delay: 0.5s; }
+        .category:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .category:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 5px 15px rgba(99, 102, 241, 0.2);
+            border-color: var(--accent);
+        }
+
+        .category-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            letter-spacing: 2px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .category-title i {
+            font-size: 2.2rem;
+            color: var(--accent);
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .category.sandwich { --accent: var(--category-sandwich); border-left: 4px solid var(--category-sandwich); }
+        .category.burger { --accent: var(--category-burger); border-left: 4px solid var(--category-burger); }
+        .category.toasted { --accent: var(--category-toasted); border-left: 4px solid var(--category-toasted); }
+        .category.plate { --accent: var(--category-plate); border-left: 4px solid var(--category-plate); }
+        .category.sides { --accent: var(--category-sides); border-left: 4px solid var(--category-sides); }
+        .category.pizza { --accent: var(--category-pizza); border-left: 4px solid var(--category-pizza); }
+
+        .menu-items {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            padding-left: 0.5rem;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+        }
+
+        .item-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.15rem;
+            white-space: nowrap;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--primary);
+            color: var(--text-light);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-top: 2px solid var(--border);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(99, 102, 241, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        footer p {
+            position: relative;
+            z-index: 1;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .category {
+                padding: 2.5rem;
+            }
+            .logo-image {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .logo-image {
+                width: 200px;
+                height: 200px;
+            }
+            header {
+                padding: 3rem 2rem 3rem;
+            }
+            .container {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .decorative-circle {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--secondary), transparent);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .circle-1 {
+            top: 10%;
+            right: -100px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            bottom: 20%;
+            left: -100px;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        /* Cart */
+        .cart-icon {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para botón de WhatsApp */
+        .whatsapp-icon {
+            position: fixed;
+            bottom: 8rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .whatsapp-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: var(--bg-dark);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .cart-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .qty-display {
+            width: 30px;
+            text-align: center;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .remove-item {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #ff4757;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .remove-item:hover {
+            background: #ff3838;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem;
+        }
+
+        .cart-empty i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .cart-total {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .total-row.final {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            border-top: 1px solid var(--border);
+            padding-top: 0.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Estilos para Modal de Personalización de Pizzas */
+        .pizza-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            backdrop-filter: blur(5px);
+        }
+
+        .pizza-modal.active {
+            display: flex;
+        }
+
+        .pizza-modal-content {
+            background: var(--bg-dark);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px var(--shadow);
+            border: 2px solid var(--category-pizza);
+        }
+
+        .pizza-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .pizza-modal-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--category-pizza);
+        }
+
+        .close-pizza-modal {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-pizza-modal:hover {
+            color: var(--category-pizza);
+            transform: rotate(90deg);
+        }
+
+        .pizza-modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .pizza-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--category-pizza);
+        }
+
+        .pizza-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .pizza-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--category-pizza);
+        }
+
+        .pizza-options {
+            margin-bottom: 1.5rem;
+        }
+
+        .pizza-options h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-item {
+            padding: 1.2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .option-item:hover {
+            border-color: var(--category-pizza);
+            background: rgba(170, 150, 218, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .option-item.selected {
+            border-color: var(--category-pizza);
+            background: rgba(170, 150, 218, 0.2);
+            box-shadow: 0 0 15px rgba(170, 150, 218, 0.3);
+        }
+
+        .option-item i {
+            font-size: 2rem;
+            color: var(--category-pizza);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .option-item span {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .option-item small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .media-media-options {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--category-pizza);
+            margin-bottom: 1.5rem;
+        }
+
+        .media-media-options h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .flavor-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .flavor-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flavor-column h5 {
+            color: var(--category-pizza);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .flavor-select {
+            padding: 0.8rem;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flavor-select:hover,
+        .flavor-select:focus {
+            border-color: var(--category-pizza);
+            outline: none;
+        }
+
+        .flavor-select option {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .pizza-modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .cancel-btn,
+        .confirm-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn {
+            background: var(--border);
+            color: var(--text-light);
+        }
+
+        .cancel-btn:hover {
+            background: var(--text-muted);
+            transform: translateY(-2px);
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, var(--category-pizza), #8b5cf6);
+            color: white;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(170, 150, 218, 0.3);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg) scale(1.05);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+
+    <header>
+        <div class="logo-container">
+            <img src="ruffuss logo.png" alt="Rufu'ss Logo" class="logo-image">
+        <p class="tagline">Punto de Encuentro</p>
+    </header>
+
+    <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="menu-grid">
+            <div class="category sandwich">
+                <h2 class="category-title"><i class="fas fa-utensils"></i> Sandwich</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Milanesa Común</span>
+                            <span class="item-description">Milanesa tierna con pan tostado</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$8.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Milanesa Común', 8000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Milanesa Especial</span>
+                            <span class="item-description">Con queso y tomate fresco</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Milanesa Especial', 9000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Milanesa Americana</span>
+                            <span class="item-description">Con queso, huevo, jamón y tomate</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.400</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Milanesa Americana', 9400)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Lomito Común</span>
+                            <span class="item-description">Carne tierna con pan tostado</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$8.400</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lomito Común', 8400)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Lomito Especial</span>
+                            <span class="item-description">Con queso y tomate fresco</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.400</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lomito Especial', 9400)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Lomito Americano</span>
+                            <span class="item-description">Con queso, huevo, jamón y tomate</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.800</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lomito Americano', 9800)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category burger">
+                <h2 class="category-title"><i class="fas fa-hamburger"></i> Hamburguesas</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Clásica Simple</span>
+                            <span class="item-description">Una medallita de carne con queso</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$6.900</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Clásica Simple', 6900)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Clásica Doble</span>
+                            <span class="item-description">Dos medallitas de carne con queso</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$7.500</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Clásica Doble', 7500)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Bomba Rufu'ss</span>
+                            <span class="item-description">Lo mejor de la casa - ¡Imprescindible!</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.700</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Bomba Rufu&#39;ss', 9700)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category toasted">
+                <h2 class="category-title"><i class="fas fa-bread-slice"></i> Tostados</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Jamón y Queso</span>
+                            <span class="item-description">Pan tostado crujiente con queso derretido</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$7.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Jamón y Queso', 7000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Ternera</span>
+                            <span class="item-description">Carne tierna de ternera premium</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Ternera', 9000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Mexicano 1/2</span>
+                            <span class="item-description">Pan francés con especiales variados</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$11.500</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Mexicano 1/2', 11500)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category plate">
+                <h2 class="category-title"><i class="fas fa-plate-wheat"></i> Al Plato</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Napolitana P/1</span>
+                            <span class="item-description">Milanesa a la napolitana, salsa, queso</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$13.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Napolitana P/1', 13000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Napolitana P/2</span>
+                            <span class="item-description">Para dos personas, doble porción</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$22.000</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Napolitana P/2', 22000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">A Caballo P/1</span>
+                            <span class="item-description">Milanesa a caballo, huevo frito</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$12.500</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('A Caballo P/1', 12500)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category sides">
+                <h2 class="category-title"><i class="fas fa-carrot"></i> Agregados</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Papas Pequeñas</span>
+                            <span class="item-description">Porción pequeña, papas fritas crujientes</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$2.500</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Papas Pequeñas', 2500)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Papas Grandes</span>
+                            <span class="item-description">Porción grande, doble cantidad</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$3.300</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Papas Grandes', 3300)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Papas Gratinadas Pequeña</span>
+                            <span class="item-description">Con queso derretido y especias</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$3.400</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Papas Gratinadas Pequeña', 3400)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category pizza">
+                <h2 class="category-title"><i class="fas fa-pizza-slice"></i> Pizzas</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Pizza Común</span>
+                            <span class="item-description">Salsa y queso derretido</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$8.000</span>
+                            <button class="add-to-cart-btn" onclick="openPizzaModal('Pizza Común', 8000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Pizza Especial</span>
+                            <span class="item-description">Con variados ingredientes premium</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.000</span>
+                            <button class="add-to-cart-btn" onclick="openPizzaModal('Pizza Especial', 9000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Pizza Napolitana</span>
+                            <span class="item-description">Con tomate fresco y mozzarella</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$9.500</span>
+                            <button class="add-to-cart-btn" onclick="openPizzaModal('Pizza Napolitana', 9500)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-content">
+                            <span class="item-name">Pizza Ternera</span>
+                            <span class="item-description">Carne tierna de ternera premium</span>
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-price">$13.000</span>
+                            <button class="add-to-cart-btn" onclick="openPizzaModal('Pizza Ternera', 13000)"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Personalización de Pizzas -->
+    <div class="pizza-modal" id="pizzaModal">
+        <div class="pizza-modal-content">
+            <div class="pizza-modal-header">
+                <h2><i class="fas fa-pizza-slice"></i> Personalizar Pizza</h2>
+                <button class="close-pizza-modal" onclick="closePizzaModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="pizza-modal-body">
+                <div class="pizza-info">
+                    <span id="pizzaName" class="pizza-name">Pizza Común</span>
+                    <span id="pizzaBasePrice" class="pizza-price">$8.000</span>
+                </div>
+                <div class="pizza-options">
+                    <h3>Selecciona el tamaño/corte:</h3>
+                    <div class="options-grid">
+                        <div class="option-item" onclick="selectPizzaOption('completa')">
+                            <i class="fas fa-circle"></i>
+                            <span>Pizza Completa</span>
+                            <small id="priceCompleta">+$0</small>
+                        </div>
+                        <div class="option-item" onclick="selectPizzaOption('media')">
+                            <i class="fas fa-half-circle"></i>
+                            <span>Media Pizza</span>
+                            <small id="priceMedia">-$0</small>
+                        </div>
+                        <div class="option-item" onclick="selectPizzaOption('media-media')">
+                            <i class="fas fa-yin-yang"></i>
+                            <span>Media & Media</span>
+                            <small id="priceMediaMedia">+$500</small>
+                        </div>
+                    </div>
+                </div>
+                <div id="mediaMediaOptions" class="media-media-options" style="display:none;">
+                    <h4>Selecciona dos sabores diferentes:</h4>
+                    <div class="flavor-selection">
+                        <div class="flavor-column">
+                            <h5>Primera Mitad:</h5>
+                            <select id="flavor1" class="flavor-select">
+                                <option value="">-- Selecciona --</option>
+                            </select>
+                        </div>
+                        <div class="flavor-column">
+                            <h5>Segunda Mitad:</h5>
+                            <select id="flavor2" class="flavor-select">
+                                <option value="">-- Selecciona --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pizza-modal-footer">
+                <button class="cancel-btn" onclick="closePizzaModal()">Cancelar</button>
+                <button class="confirm-btn" onclick="confirmPizzaSelection()">Agregar al Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Mi Carrito</h2>
+                <button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty">
+                    <i class="fas fa-inbox"></i>
+                    <p>Tu carrito está vacío</p>
+                </div>
+            </div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total:</span>
+                    <span id="total">$0</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="sendWhatsappMessage(event)" disabled>
+                <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <a href="#" id="whatsappBtn" class="whatsapp-icon" onclick="sendWhatsappMessage(event)">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="cart-icon" onclick="openCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rufu'ss Bar & Grill - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCart();
+            showNotification(`${name} agregado al carrito`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const subtotal = document.getElementById('subtotal');
+            const total = document.getElementById('total');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty"><i class="fas fa-inbox"></i><p>Tu carrito está vacío</p></div>';
+                cartCount.textContent = '0';
+                subtotal.textContent = '$0';
+                total.textContent = '$0';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let totalAmount = 0;
+
+            cartItemsDiv.innerHTML = cart.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalAmount += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toLocaleString('es-AR')}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotal.textContent = `$${totalAmount.toLocaleString('es-AR')}`;
+            total.textContent = `$${totalAmount.toLocaleString('es-AR')}`;
+            checkoutBtn.disabled = false;
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function checkout() {
+            // Esta función ya no se usa, pero se mantiene por compatibilidad
+            sendWhatsappMessage(event);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                right: 2rem;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                z-index: 99;
+                animation: slideUp 0.3s ease-out;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        // Variables globales para la personalización de pizzas
+        let currentPizza = { name: '', price: 0 };
+        let selectedPizzaOption = '';
+
+        // Abre el modal de personalización de pizzas
+        function openPizzaModal(pizzaName, pizzaPrice) {
+            currentPizza = { name: pizzaName, price: pizzaPrice };
+            selectedPizzaOption = '';
+            
+            document.getElementById('pizzaName').textContent = pizzaName;
+            document.getElementById('pizzaBasePrice').textContent = `$${pizzaPrice.toLocaleString('es-AR')}`;
+            
+            // Resetear opciones seleccionadas
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            document.getElementById('mediaMediaOptions').style.display = 'none';
+            
+            // Llenar los selects con los sabores disponibles
+            populatePizzaFlavors();
+            
+            document.getElementById('pizzaModal').classList.add('active');
+        }
+
+        // Cierra el modal de personalización
+        function closePizzaModal() {
+            document.getElementById('pizzaModal').classList.remove('active');
+        }
+
+        // Llena los selects con los sabores de pizza disponibles
+        function populatePizzaFlavors() {
+            const flavors = ['Pizza Común', 'Pizza Especial', 'Pizza Napolitana', 'Pizza Ternera'];
+            const flavor1Select = document.getElementById('flavor1');
+            const flavor2Select = document.getElementById('flavor2');
+            
+            // Limpiar opciones anteriores
+            flavor1Select.innerHTML = '<option value="">-- Selecciona --</option>';
+            flavor2Select.innerHTML = '<option value="">-- Selecciona --</option>';
+            
+            flavors.forEach(flavor => {
+                const option1 = document.createElement('option');
+                option1.value = flavor;
+                option1.textContent = flavor;
+                flavor1Select.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = flavor;
+                option2.textContent = flavor;
+                flavor2Select.appendChild(option2);
+            });
+        }
+
+        // Selecciona una opción de pizza (completa, media, media-media)
+        function selectPizzaOption(option) {
+            selectedPizzaOption = option;
+            
+            // Remover clase selected de todos los items
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            
+            // Agregar clase selected al item clickeado
+            event.currentTarget.classList.add('selected');
+            
+            // Mostrar/ocultar opciones de media-media
+            if (option === 'media-media') {
+                document.getElementById('mediaMediaOptions').style.display = 'block';
+            } else {
+                document.getElementById('mediaMediaOptions').style.display = 'none';
+            }
+        }
+
+        // Confirma la selección y agrega al carrito
+        // Número de WhatsApp (reemplazar con el número real)
+        const WHATSAPP_NUMBER = '5493865400523'; // Formato: +código país + número sin espacios ni símbolos
+
+        // Envía el pedido por WhatsApp
+        function sendWhatsappMessage(event) {
+            event.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Por favor agrega productos al carrito antes de enviar por WhatsApp');
+                return;
+            }
+            
+            // Construir el mensaje
+            let message = '🍔 *PEDIDO DESDE RUFU\'SS BAR PUNTO DE ENCUENTRO* 🍔\n\n';
+            message += '📋 *Detalles del Pedido:*\n';
+            message += '━━━━━━━━━━━━━━━━━━━━\n';
+            
+            let totalAmount = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalAmount += itemTotal;
+                message += `${index + 1}. ${item.name}\n`;
+                message += `   Precio: $${item.price.toLocaleString('es-AR')}\n`;
+                message += `   Cantidad: ${item.quantity}\n`;
+                message += `   Subtotal: $${itemTotal.toLocaleString('es-AR')}\n\n`;
+            });
+            
+            message += '━━━━━━━━━━━━━━━━━━━━\n';
+            message += `💰 *TOTAL: $${totalAmount.toLocaleString('es-AR')}*\n\n`;
+            message += '📞 Por favor, confirma tu nombre y dirección.\n';
+            message += '⏱️ Confirma tu método de pago (efectivo o transferencia).\n';
+            message += '⏱️ ALIAS PARA LA TRANSFERENCIA: rufuss.nx\n';
+            
+            // Codificar el mensaje para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Crear URL de WhatsApp
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Limpiar carrito y cerrar modal
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        function confirmPizzaSelection() {
+            if (!selectedPizzaOption) {
+                alert('Por favor selecciona un tamaño/corte');
+                return;
+            }
+            
+            let pizzaName = currentPizza.name;
+            let pizzaPrice = currentPizza.price;
+            let itemDescription = '';
+            
+            if (selectedPizzaOption === 'completa') {
+                itemDescription = ' - Pizza Completa';
+            } else if (selectedPizzaOption === 'media') {
+                itemDescription = ' - Media Pizza';
+                pizzaPrice = Math.floor(pizzaPrice * 0.6); // 60% del precio
+            } else if (selectedPizzaOption === 'media-media') {
+                const flavor1 = document.getElementById('flavor1').value;
+                const flavor2 = document.getElementById('flavor2').value;
+                
+                if (!flavor1 || !flavor2) {
+                    alert('Por favor selecciona dos sabores diferentes');
+                    return;
+                }
+                
+                if (flavor1 === flavor2) {
+                    alert('Por favor selecciona dos sabores diferentes');
+                    return;
+                }
+                
+                itemDescription = ` - Media ${flavor1.replace('Pizza ', '')} y Media ${flavor2.replace('Pizza ', '')}`;
+                pizzaPrice = Math.floor(currentPizza.price * 0.55); // 55% + 10% de recargo
+            }
+            
+            const finalName = pizzaName + itemDescription;
+            addToCart(finalName, pizzaPrice);
+            closePizzaModal();
+        }
+
+        const themeToggle = document.getElementById('themeToggle');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        document.getElementById('cartModal').addEventListener('click', (e) => {
+            if (e.target.id === 'cartModal') {
+                closeCart();
+            }
+        });
+
+        document.getElementById('pizzaModal').addEventListener('click', (e) => {
+            if (e.target.id === 'pizzaModal') {
+                closePizzaModal();
+            }
+        });
+    </script>
+</body>
+</html>
